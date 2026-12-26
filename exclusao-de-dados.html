@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusão de Conta e Dados — e-BDT</title>
+  <meta name="description" content="Saiba como solicitar a exclusão de conta ou exclusão parcial de dados pessoais no aplicativo e-BDT (Boletim Diário de Transporte), em conformidade com a LGPD e as políticas do Google Play." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0e273e" />
+  <link rel="icon" type="image/png" href="./ebdt_logo.png" />
+  <style>
+    :root {
+      --navy-900: #0b1f33;
+      --navy-800: #0e273e;
+      --navy-700: #15324c;
+      --accent-orange: #f08f20;
+      --accent-green: #2e8b3c;
+      --accent-red: #c62828;
+      --bg-page: #f4f7fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef3f8;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #dbe3ec;
+      --shadow-md: 0 8px 24px rgba(14, 39, 62, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.68;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+      color: #ffffff;
+      padding: 40px 20px 48px;
+      border-bottom: 4px solid var(--accent-orange);
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy-800);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.2rem;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-pill.active {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .nav-pill.secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-pill.secondary:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      color: #dce6f1;
+      font-size: 1.02rem;
+      max-width: 760px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: -24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 4vw, 40px);
+    }
+
+    section {
+      margin-bottom: 34px;
+      scroll-margin-top: 24px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg-subtle);
+      color: var(--navy-800);
+      font-size: 1.32rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy-800);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      color: var(--navy-700);
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: #0d5ca8;
+    }
+
+    a:hover {
+      color: var(--accent-orange);
+    }
+
+    /* Step Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .step-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--navy-800);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-left: 4px solid var(--navy-800);
+      background: var(--bg-subtle);
+    }
+
+    .callout.warning {
+      background: #fff8ee;
+      border-left-color: var(--accent-orange);
+      border-top: 1px solid #f7dfc0;
+      border-right: 1px solid #f7dfc0;
+      border-bottom: 1px solid #f7dfc0;
+    }
+
+    .callout.info {
+      background: #eef6ff;
+      border-left-color: #0d5ca8;
+      border-top: 1px solid #cce0f5;
+      border-right: 1px solid #cce0f5;
+      border-bottom: 1px solid #cce0f5;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .callout p:last-child,
+    .callout ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 600px;
+    }
+
+    thead {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-delete {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e6f6e9;
+      color: #1f6b2a;
+      white-space: nowrap;
+    }
+
+    .tag-retain {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fff3df;
+      color: #9a5700;
+      white-space: nowrap;
+    }
+
+    /* Form */
+    .form-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-top: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .required-mark {
+      color: var(--accent-red);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(14, 39, 62, 0.12);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      background: var(--navy-800);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-700);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--navy-800);
+      border-radius: 8px;
+      padding: 11px 18px;
+      background: #ffffff;
+      color: var(--navy-800);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: #f1faf2;
+      border: 1px solid #b8e3bf;
+      border-left: 4px solid var(--accent-green);
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    .result-box h3 {
+      margin: 0 0 8px;
+      color: #1c5f26;
+    }
+
+    .preview-message {
+      background: #ffffff;
+      border: 1px solid #d5e6d8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 12px 0;
+      color: var(--text-main);
+    }
+
+    .copy-feedback {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      margin-left: 8px;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 920px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--navy-700);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .hero {
+        background: #0e273e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .nav-links, .form-box {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <nav class="top-nav" aria-label="Navegação legal do e-BDT">
+        <a class="brand" href="./politica-de-privacidade.html">
+          <div class="brand-logo-wrap">
+            <img
+              src="./ebdt_logo.png"
+              alt="Logo do aplicativo e-BDT"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+            />
+            <span class="brand-fallback">e-BDT</span>
+          </div>
+          <div class="brand-text">
+            <strong>e-BDT</strong>
+            <span>Boletim Diário de Transporte</span>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a class="nav-pill secondary" href="./politica-de-privacidade.html">Política de Privacidade</a>
+          <a class="nav-pill active" href="./exclusao-de-dados.html" aria-current="page">Exclusão de Conta e Dados</a>
+        </div>
+      </nav>
+
+      <h1>Solicitação de Exclusão de Conta e Dados</h1>
+      <p class="hero-subtitle">
+        Instruções claras para solicitar a exclusão completa da sua conta ou a exclusão parcial de dados associados ao aplicativo <strong>e-BDT</strong>, em conformidade com a LGPD (Lei nº 13.709/2018) e as exigências do Google Play.
+      </p>
+
+      <div class="meta-badges">
+        <span class="badge"><strong>Aplicativo:</strong> e-BDT (<code>net.glaucomv.ebdt</code>)</span>
+        <span class="badge"><strong>Desenvolvedor:</strong> Glauco Mendonça de Vargas / ByteFlow Studios</span>
+        <span class="badge"><strong>Última atualização:</strong> 26 de abril de 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <section id="como-solicitar">
+        <h2><span class="sec-num">1</span> Como Solicitar a Exclusão (Passo a Passo)</h2>
+        <p>
+          Você pode solicitar a <strong>exclusão completa da sua conta e dados pessoais</strong> ou a <strong>exclusão parcial de dados específicos</strong> (sem desativar sua conta) a qualquer momento — mesmo que já tenha desinstalado o aplicativo <strong>e-BDT</strong> do seu dispositivo.
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-badge">Passo 1</span>
+            <h3>Identifique sua solicitação</h3>
+            <p>Defina se deseja a exclusão integral da conta de acesso ou apenas a remoção parcial de dados opcionais (como foto de perfil ou dados de sessão).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">Passo 2</span>
+            <h3>Envie pelo canal web ou e-mail</h3>
+            <p>Preencha o formulário abaixo ou envie um e-mail direto para <a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a> com o assunto <em>"[e-BDT] Solicitação de Exclusão de Dados"</em>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">Passo 3</span>
+            <h3>Validação e processamento</h3>
+            <p>Confirmaremos sua identidade para proteger seus dados e processaremos o pedido (ou encaminharemos ao DPO/TI da Instituição Controladora) em até <strong>15 dias corridos</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <p class="callout-title">Importante sobre contas corporativas e institucionais</p>
+          <p>
+            O <strong>e-BDT</strong> é um aplicativo corporativo utilizado por motoristas, operadores e gestores sob responsabilidade da <strong>Instituição ou Empresa Empregadora (Controladora)</strong>. Caso sua conta pertença a uma instituição licenciada, você também pode protocolar o pedido diretamente junto ao <strong>Setor de Transportes, Recursos Humanos, Diretoria de TI ou Encarregado de Dados (DPO)</strong> da sua instituição. Ao utilizar o canal abaixo, nossa equipe garante o devido direcionamento e atendimento para contas de demonstração, suporte ou coordenação com o administrador institucional.
+          </p>
+        </div>
+      </section>
+
+      <section id="formulario">
+        <h2><span class="sec-num">2</span> Formulário Web de Solicitação de Exclusão</h2>
+        <p>
+          Preencha os campos abaixo para gerar e enviar sua solicitação formal de exclusão ao canal oficial do <strong>e-BDT</strong> (<a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a>).
+        </p>
+
+        <div class="form-box">
+          <form id="deletionForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="requestType">Tipo de solicitação <span class="required-mark">*</span></label>
+                <select id="requestType" name="requestType" required>
+                  <option value="Exclusão completa da conta e dos dados pessoais elegíveis">Exclusão completa da conta e dados pessoais</option>
+                  <option value="Exclusão parcial de dados (manter conta ativa)">Exclusão parcial de dados (manter conta ativa)</option>
+                  <option value="Exclusão de conta de demonstração / ambiente de testes">Exclusão de conta de demonstração / testes</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fullName">Nome completo <span class="required-mark">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Ex.: João da Silva" required autocomplete="name" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">E-mail de contato / cadastrado <span class="required-mark">*</span></label>
+                <input type="email" id="email" name="email" placeholder="Ex.: seu.email@instituicao.gov.br" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label for="identifier">Matrícula ou login no e-BDT (opcional)</label>
+                <input type="text" id="identifier" name="identifier" placeholder="Ex.: matrícula funcional ou usuário" />
+              </div>
+
+              <div class="form-group full">
+                <label for="organization">Instituição / Empresa vinculada (opcional)</label>
+                <input type="text" id="organization" name="organization" placeholder="Informe a instituição ou empresa em que utilizou o e-BDT" />
+              </div>
+
+              <div class="form-group full">
+                <label for="details">Detalhes da solicitação (opcional)</label>
+                <textarea id="details" name="details" placeholder="Caso seja exclusão parcial, especifique quais dados deseja remover (ex.: foto de perfil, telefone secundário, conta de teste)."></textarea>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="confirmCheck" required />
+              <span>
+                Declaro ser o titular da conta ou representante legal autorizado e estou ciente de que registros operacionais oficiais sujeitos a guarda legal pela Instituição Controladora obedecem aos prazos de retenção descritos na Seção 3.
+              </span>
+            </label>
+
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">Preparar e Enviar Solicitação por E-mail</button>
+              <button type="button" id="generateOnlyBtn" class="btn-secondary">Gerar Texto para Copiar (Webmail)</button>
+            </div>
+
+            <div id="formError" class="error-msg" role="alert"></div>
+          </form>
+
+          <div id="resultBox" class="result-box" aria-live="polite">
+            <h3>Solicitação pronta para envio</h3>
+            <p>
+              Caso seu aplicativo de e-mail não tenha sido aberto automaticamente, copie o texto abaixo e envie para
+              <strong><a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a></strong> com o assunto
+              <code>[e-BDT] Solicitação de Exclusão de Conta/Dados</code>.
+            </p>
+            <div id="previewMessage" class="preview-message"></div>
+            <div class="actions-row">
+              <a id="directMailtoLink" class="btn-primary" href="mailto:byteflowstudios@gmail.com" style="text-decoration: none;">Abrir Cliente de E-mail</a>
+              <button type="button" id="copyBtn" class="btn-secondary">Copiar Texto da Solicitação</button>
+              <span id="copyFeedback" class="copy-feedback" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <noscript>
+            <div class="callout warning" style="margin-top: 16px;">
+              <p class="callout-title">JavaScript desativado</p>
+              <p>
+                Envie sua solicitação diretamente para <a href="mailto:byteflowstudios@gmail.com?subject=%5Be-BDT%5D%20Solicita%C3%A7%C3%A3o%20de%20Exclus%C3%A3o%20de%20Conta%20e%20Dados">byteflowstudios@gmail.com</a> informando seu nome completo, e-mail cadastrado, matrícula/login, instituição vinculada e se deseja exclusão total da conta ou exclusão parcial de dados.
+              </p>
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <section id="dados-excluidos-retidos">
+        <h2><span class="sec-num">3</span> Quais Dados São Excluídos e Quais Podem Ser Retidos</h2>
+        <p>
+          Em conformidade com a transparência exigida pelo Google Play e pela LGPD (art. 16), a tabela abaixo detalha exatamente o destino de cada categoria de dado após a validação da solicitação:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de Dado</th>
+                <th>Ação Aplicada</th>
+                <th>Prazo e Justificativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Credenciais de acesso e tokens de sessão</strong><br />(login ativo, JWT, refresh token e token push FCM)</td>
+                <td><span class="tag-delete">Excluído / Revogado</span></td>
+                <td>Revogação e exclusão em até <strong>15 dias corridos</strong> após confirmação da solicitação, encerrando imediatamente o acesso ao aplicativo.</td>
+              </tr>
+              <tr>
+                <td><strong>Dados opcionais de perfil</strong><br />(foto/avatar, preferências de interface, destinos favoritos locais)</td>
+                <td><span class="tag-delete">Excluído</span></td>
+                <td>Excluídos definitivamente em até <strong>15 dias corridos</strong> (inclusive em solicitações de exclusão parcial, sem excluir a conta).</td>
+              </tr>
+              <tr>
+                <td><strong>Dados armazenados localmente no aparelho</strong><br />(cache offline, rascunhos não enviados, credenciais biométricas locais)</td>
+                <td><span class="tag-delete">Excluído imediatamente</span></td>
+                <td>Removidos de forma imediata pelo próprio usuário ao limpar os dados do aplicativo ou desinstalar o e-BDT do celular.</td>
+              </tr>
+              <tr>
+                <td><strong>Contas de demonstração / testes e tickets de suporte</strong></td>
+                <td><span class="tag-delete">Excluído</span></td>
+                <td>Exclusão integral em até <strong>15 dias corridos</strong> nos ambientes de demonstração e canais de suporte geridos pelo desenvolvedor.</td>
+              </tr>
+              <tr>
+                <td><strong>Registros operacionais oficiais consolidados</strong><br />(BDTs finalizados, rotas/GPS de missões concluídas, checklists de vistoria, avarias e comprovantes de despesas/abastecimento)</td>
+                <td><span class="tag-retain">Retido por obrigação legal</span></td>
+                <td>Retidos pela Instituição Controladora pelo prazo legal de guarda documental (em regra <strong>até 5 anos</strong> para fins fiscais, contábeis, trabalhistas e auditoria de frota pública/corporativa), sendo eliminados ou anonimizados após esse período.</td>
+              </tr>
+              <tr>
+                <td><strong>Logs de auditoria e segurança</strong><br />(registros de ações administrativas e integridade do sistema)</td>
+                <td><span class="tag-retain">Retido por segurança</span></td>
+                <td>Mantidos pelo prazo mínimo legal de <strong>6 meses a 5 anos</strong> (Marco Civil da Internet — Lei nº 12.965/2014 — e política de segurança da Instituição) para prevenção a fraudes e auditoria.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="remocao-local">
+        <h2><span class="sec-num">4</span> Como Apagar Imediatamente os Dados Locais no Dispositivo</h2>
+        <p>
+          Se você deseja remover imediatamente todas as informações armazenadas no seu smartphone (histórico local, fila offline, preferências e credenciais salvas para biometria):
+        </p>
+        <ol>
+          <li>No <strong>Android</strong>, abra <em>Configurações &gt; Aplicativos &gt; e-BDT &gt; Armazenamento e cache</em> e toque em <strong>Limpar armazenamento / Limpar dados</strong>.</li>
+          <li>Se desejar, revogue as permissões em <em>Configurações &gt; Aplicativos &gt; e-BDT &gt; Permissões</em> ou desinstale o aplicativo.</li>
+        </ol>
+        <div class="callout warning">
+          <p class="callout-title">Atenção</p>
+          <p>
+            Limpar os dados ou desinstalar o aplicativo remove apenas as cópias locais no dispositivo. Para solicitar a exclusão da sua conta ou dos dados armazenados em servidor, utilize o formulário da Seção 2 ou contate diretamente o DPO/TI da sua Instituição Controladora.
+          </p>
+        </div>
+      </section>
+
+      <section id="prazos-contato">
+        <h2><span class="sec-num">5</span> Prazos de Atendimento e Canal Direto</h2>
+        <ul>
+          <li><strong>Confirmação de recebimento:</strong> em até <strong>48 horas úteis</strong> após o envio da solicitação.</li>
+          <li><strong>Conclusão e retorno formal:</strong> em até <strong>15 dias corridos</strong>, em conformidade com o art. 19 da LGPD.</li>
+          <li><strong>E-mail oficial de atendimento:</strong> <a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a></li>
+          <li><strong>Política de Privacidade completa:</strong> <a href="./politica-de-privacidade.html">Consultar Política de Privacidade do e-BDT</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <strong>e-BDT (Boletim Diário de Transporte)</strong> — Pacote <code>net.glaucomv.ebdt</code> — Registro INPI nº BR512026001978-8<br />
+      <a href="./politica-de-privacidade.html">Política de Privacidade</a> &nbsp;•&nbsp;
+      <a href="./exclusao-de-dados.html">Exclusão de Conta e Dados</a> &nbsp;•&nbsp;
+      <a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('deletionForm');
+      var generateOnlyBtn = document.getElementById('generateOnlyBtn');
+      var errorBox = document.getElementById('formError');
+      var resultBox = document.getElementById('resultBox');
+      var previewMessage = document.getElementById('previewMessage');
+      var directMailtoLink = document.getElementById('directMailtoLink');
+      var copyBtn = document.getElementById('copyBtn');
+      var copyFeedback = document.getElementById('copyFeedback');
+
+      var SUPPORT_EMAIL = 'byteflowstudios@gmail.com';
+      var lastGeneratedText = '';
+
+      function buildRequestPayload() {
+        var requestType = document.getElementById('requestType').value.trim();
+        var fullName = document.getElementById('fullName').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var identifier = document.getElementById('identifier').value.trim();
+        var organization = document.getElementById('organization').value.trim();
+        var details = document.getElementById('details').value.trim();
+        var confirmed = document.getElementById('confirmCheck').checked;
+
+        if (!fullName) {
+          return { error: 'Informe seu nome completo para identificar a solicitação.' };
+        }
+        if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+          return { error: 'Informe um endereço de e-mail válido para retorno.' };
+        }
+        if (!confirmed) {
+          return { error: 'Marque a caixa de confirmação de titularidade antes de continuar.' };
+        }
+
+        var now = new Date();
+        var formattedDate = now.toLocaleString('pt-BR');
+        var subject = '[e-BDT] Solicitação de Exclusão de Conta/Dados — ' + fullName;
+
+        var lines = [
+          'SOLICITAÇÃO DE EXCLUSÃO DE CONTA / DADOS — APLICATIVO e-BDT',
+          '==========================================================',
+          'Aplicativo: e-BDT (net.glaucomv.ebdt)',
+          'Data/Hora da solicitação: ' + formattedDate,
+          '',
+          'Tipo de solicitação: ' + requestType,
+          'Nome completo: ' + fullName,
+          'E-mail de contato/cadastrado: ' + email,
+          'Matrícula / Login: ' + (identifier || 'Não informado'),
+          'Instituição / Empresa: ' + (organization || 'Não informada'),
+          '',
+          'Detalhes adicionais:',
+          details || 'Nenhum detalhe adicional informado.',
+          '',
+          'Declaro ser o titular dos dados (ou representante autorizado) e solicito o processamento deste pedido nos termos da LGPD (Lei nº 13.709/2018).'
+        ];
+
+        var body = lines.join('\n');
+        var mailto = 'mailto:' + SUPPORT_EMAIL
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+
+        return { subject: subject, body: body, mailto: mailto };
+      }
+
+      function handleRequest(openMailClient) {
+        errorBox.classList.remove('visible');
+        errorBox.textContent = '';
+        copyFeedback.textContent = '';
+
+        var payload = buildRequestPayload();
+        if (payload.error) {
+          errorBox.textContent = payload.error;
+          errorBox.classList.add('visible');
+          resultBox.classList.remove('visible');
+          return;
+        }
+
+        lastGeneratedText = 'Para: ' + SUPPORT_EMAIL + '\nAssunto: ' + payload.subject + '\n\n' + payload.body;
+        previewMessage.textContent = lastGeneratedText;
+        directMailtoLink.setAttribute('href', payload.mailto);
+        resultBox.classList.add('visible');
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (openMailClient) {
+          window.location.href = payload.mailto;
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        handleRequest(true);
+      });
+
+      generateOnlyBtn.addEventListener('click', function () {
+        handleRequest(false);
+      });
+
+      copyBtn.addEventListener('click', function () {
+        if (!lastGeneratedText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastGeneratedText).then(function () {
+            copyFeedback.textContent = 'Texto copiado!';
+          }).catch(function () {
+            copyFeedback.textContent = 'Selecione e copie o texto acima manualmente.';
+          });
+        } else {
+          var temp = document.createElement('textarea');
+          temp.value = lastGeneratedText;
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            copyFeedback.textContent = 'Texto copiado!';
+          } catch (e) {
+            copyFeedback.textContent = 'Selecione e copie o texto acima manualmente.';
+          }
+          document.body.removeChild(temp);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

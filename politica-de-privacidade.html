@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — e-BDT</title>
+  <meta name="description" content="Política de Privacidade do aplicativo e-BDT (Boletim Diário de Transporte), em conformidade com a LGPD (Lei nº 13.709/2018) e as políticas do Google Play." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0e273e" />
+  <link rel="icon" type="image/png" href="./ebdt_logo.png" />
+  <style>
+    :root {
+      --navy-900: #0b1f33;
+      --navy-800: #0e273e;
+      --navy-700: #15324c;
+      --accent-orange: #f08f20;
+      --accent-green: #2e8b3c;
+      --accent-green-bright: #66c73f;
+      --bg-page: #f4f7fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef3f8;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #dbe3ec;
+      --shadow-sm: 0 2px 8px rgba(14, 39, 62, 0.06);
+      --shadow-md: 0 8px 24px rgba(14, 39, 62, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.68;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+      color: #ffffff;
+      padding: 40px 20px 48px;
+      border-bottom: 4px solid var(--accent-orange);
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy-800);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.2rem;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-pill.active {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .nav-pill.secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-pill.secondary:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      color: #dce6f1;
+      font-size: 1.02rem;
+      max-width: 760px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .badge strong {
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: -24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: clamp(22px, 4vw, 40px);
+    }
+
+    /* Table of Contents */
+    .toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 30px;
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-800);
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 18px;
+    }
+
+    .toc-list a {
+      color: var(--navy-700);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .toc-list a:hover {
+      color: var(--accent-orange);
+      text-decoration: underline;
+    }
+
+    /* Typography */
+    section {
+      margin-bottom: 32px;
+      scroll-margin-top: 24px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg-subtle);
+      color: var(--navy-800);
+      font-size: 1.32rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy-800);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      color: var(--navy-700);
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-main);
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: #0d5ca8;
+    }
+
+    a:hover {
+      color: var(--accent-orange);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-left: 4px solid var(--navy-800);
+      background: var(--bg-subtle);
+    }
+
+    .callout.warning {
+      background: #fff8ee;
+      border-left-color: var(--accent-orange);
+      border-top: 1px solid #f7dfc0;
+      border-right: 1px solid #f7dfc0;
+      border-bottom: 1px solid #f7dfc0;
+    }
+
+    .callout.success {
+      background: #f1faf2;
+      border-left-color: var(--accent-green);
+      border-top: 1px solid #ccebd1;
+      border-right: 1px solid #ccebd1;
+      border-bottom: 1px solid #ccebd1;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .callout p:last-child,
+    .callout ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 580px;
+    }
+
+    thead {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-yes {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e6f6e9;
+      color: #1f6b2a;
+    }
+
+    .pill-no {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #eef2f6;
+      color: #475569;
+    }
+
+    /* CTA Box */
+    .cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, #0e273e 0%, #15324c 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .cta-box p {
+      margin: 4px 0 0;
+      color: #dce6f1;
+      font-size: 0.93rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      transition: filter 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      color: #ffffff;
+      filter: brightness(1.08);
+    }
+
+    /* Contact Card */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .contact-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--navy-800);
+      margin-bottom: 6px;
+    }
+
+    .contact-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 920px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--navy-700);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .hero {
+        background: #0e273e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .nav-links, .toc, .cta-btn {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <nav class="top-nav" aria-label="Navegação legal do e-BDT">
+        <a class="brand" href="./politica-de-privacidade.html">
+          <div class="brand-logo-wrap">
+            <img
+              src="./ebdt_logo.png"
+              alt="Logo do aplicativo e-BDT"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+            />
+            <span class="brand-fallback">e-BDT</span>
+          </div>
+          <div class="brand-text">
+            <strong>e-BDT</strong>
+            <span>Boletim Diário de Transporte</span>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a class="nav-pill active" href="./politica-de-privacidade.html" aria-current="page">Política de Privacidade</a>
+          <a class="nav-pill secondary" href="./exclusao-de-dados.html">Exclusão de Conta e Dados</a>
+        </div>
+      </nav>
+
+      <h1>Política de Privacidade</h1>
+      <p class="hero-subtitle">
+        Transparência sobre como o aplicativo <strong>e-BDT</strong> coleta, utiliza, protege e trata dados pessoais e operacionais, em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) e as políticas do Google Play.
+      </p>
+
+      <div class="meta-badges">
+        <span class="badge"><strong>Aplicativo:</strong> e-BDT (<code>net.glaucomv.ebdt</code>)</span>
+        <span class="badge"><strong>Desenvolvedor:</strong> Glauco Mendonça de Vargas / ByteFlow Studios</span>
+        <span class="badge"><strong>Última atualização:</strong> 26 de abril de 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <nav class="toc" aria-label="Índice da Política de Privacidade">
+        <p class="toc-title">Sumário</p>
+        <ul class="toc-list">
+          <li><a href="#escopo">1. Escopo e Responsabilidade (LGPD)</a></li>
+          <li><a href="#dados-coletados">2. Dados Coletados e Permissões</a></li>
+          <li><a href="#localizacao-background">3. Localização em Segundo Plano</a></li>
+          <li><a href="#finalidades">4. Finalidades e Bases Legais</a></li>
+          <li><a href="#compartilhamento">5. Compartilhamento e Terceiros</a></li>
+          <li><a href="#seguranca">6. Armazenamento e Segurança</a></li>
+          <li><a href="#retencao">7. Retenção e Exclusão de Dados</a></li>
+          <li><a href="#direitos">8. Direitos do Titular (LGPD)</a></li>
+          <li><a href="#menores">9. Privacidade de Menores</a></li>
+          <li><a href="#contato">10. Alterações e Contato</a></li>
+        </ul>
+      </nav>
+
+      <section id="escopo">
+        <h2><span class="sec-num">1</span> Escopo, Controlador e Responsabilidade (LGPD)</h2>
+        <p>
+          Esta Política de Privacidade aplica-se ao aplicativo móvel <strong>e-BDT (Boletim Diário de Transporte)</strong>, identificado no Android pelo pacote <code>net.glaucomv.ebdt</code>, desenvolvido por <strong>Glauco Mendonça de Vargas</strong> (ByteFlow Studios — Registro INPI nº <code>BR512026001978-8</code>).
+        </p>
+        <p>
+          O <strong>e-BDT</strong> é uma ferramenta corporativa e institucional destinada à gestão de frotas, registro eletrônico de Boletins Diários de Transporte (BDT), despacho de ordens de serviço, vistorias veiculares e auditoria operacional.
+        </p>
+        <div class="callout">
+          <p class="callout-title">Divisão de Responsabilidades segundo a LGPD (Lei nº 13.709/2018)</p>
+          <ul>
+            <li><strong>Instituição ou Empresa Empregadora (Controladora):</strong> O aplicativo opera sob modelo de licenciamento institucional. A instituição ou empresa que contrata/licencia o sistema e hospeda a infraestrutura de servidor atua como a única <strong>Controladora</strong> dos dados operacionais e pessoais de seus motoristas, operadores e gestores, definindo regras de acesso, finalidade institucional e prazos legais de guarda.</li>
+            <li><strong>Desenvolvedor (Licenciante de Software):</strong> O autor original do aplicativo não vende dados pessoais, não exibe publicidade e não acessa nem armazena em servidores próprios os dados operacionais mantidos nos servidores da Instituição Controladora.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="dados-coletados">
+        <h2><span class="sec-num">2</span> Informações Coletadas e Permissões do Dispositivo</h2>
+        <p>
+          Para viabilizar a operação logística e a auditoria digital das jornadas de transporte, o e-BDT coleta apenas os dados estritamente necessários ao funcionamento do serviço:
+        </p>
+
+        <ul>
+          <li><strong>Identificação do Usuário e Credenciais:</strong> Nome completo, matrícula ou identificador institucional, e-mail, telefone corporativo (quando cadastrado), lotação/unidade, foto de perfil (opcional), informações da CNH (número, categoria e validade) e credenciais de autenticação (login e senha).</li>
+          <li><strong>Localização Precisa e Aproximada (incluindo em Segundo Plano):</strong> Coordenadas geográficas (latitude e longitude), velocidade, direção, precisão do sinal e data/hora (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_BACKGROUND_LOCATION</code> e <code>FOREGROUND_SERVICE_LOCATION</code>).</li>
+          <li><strong>Dados do Veículo, Frota e Jornada (BDT):</strong> Identificação e placa do veículo, quilometragem inicial/final e em paradas (com apoio de reconhecimento óptico de caracteres — OCR), nível de combustível, horários de início/fim de expediente, ordens de serviço, paradas, detecção de chegada (geofencing), trocas de turno (handover), pernoite e rotas percorridas.</li>
+          <li><strong>Câmera, Fotos e Comprovantes:</strong> Imagens capturadas voluntariamente pelo usuário para registro de checklists e avarias veiculares, comprovantes de abastecimento, comprovantes de despesas de viagem, leitura de odômetro e leitura de QR Code de identificação/troca de viatura. A câmera não é ativada em segundo plano.</li>
+          <li><strong>Dados Financeiros Operacionais e Ocorrências:</strong> Tipo, valor, data/hora e comprovante de despesas de viagem (ex.: pedágio, estacionamento, abastecimento), relatórios de avarias/sinistros e comunicações internas enviadas pela Central de Operações.</li>
+          <li><strong>Biometria Local (Opcional):</strong> Quando habilitada pelo usuário para agilizar o login (<code>USE_BIOMETRIC</code>), a validação biométrica é processada <strong>exclusivamente de forma local</strong> pelo sistema operacional do aparelho. Nenhum dado biométrico é coletado, transmitido ou armazenado em servidores.</li>
+          <li><strong>Informações Técnicas do Dispositivo e Notificações:</strong> Token de notificação push (Firebase Cloud Messaging — <code>POST_NOTIFICATIONS</code>) para recebimento de ordens de serviço e avisos operacionais, além de dados técnicos básicos do dispositivo (modelo, versão do sistema operacional, conectividade, nível de bateria e relatórios de erro via Firebase Crashlytics) para garantir a estabilidade do aplicativo.</li>
+        </ul>
+
+        <h3>Resumo de Transparência (Segurança dos Dados — Google Play)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria de Dado</th>
+                <th>Finalidade Principal</th>
+                <th>Uso para Anúncios</th>
+                <th>Criptografado em Trânsito</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Informações pessoais</strong><br />(nome, matrícula, CNH, e-mail/login)</td>
+                <td>Autenticação, controle de acesso (RBAC) e identificação do condutor no BDT</td>
+                <td><span class="pill-no">Não</span></td>
+                <td><span class="pill-yes">Sim (HTTPS/TLS)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Localização precisa e aproximada</strong><br />(primeiro e segundo plano)</td>
+                <td>Registro de trajetos, cálculo de distância, geofencing de paradas e alerta de segurança durante BDT ativo</td>
+                <td><span class="pill-no">Não</span></td>
+                <td><span class="pill-yes">Sim (HTTPS/TLS)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Fotos e câmera</strong><br />(avarias, comprovantes, OCR/QR)</td>
+                <td>Auditoria de vistoria veicular, comprovantes de despesas/abastecimento e leitura de odômetro</td>
+                <td><span class="pill-no">Não</span></td>
+                <td><span class="pill-yes">Sim (HTTPS/TLS)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Identificadores do app e diagnósticos</strong><br />(token FCM, logs de falha)</td>
+                <td>Envio de notificações operacionais (ordens de serviço/comunicados) e correção de falhas (Crashlytics)</td>
+                <td><span class="pill-no">Não</span></td>
+                <td><span class="pill-yes">Sim (HTTPS/TLS)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="localizacao-background">
+        <h2><span class="sec-num">3</span> Divulgação em Destaque: Localização em Segundo Plano</h2>
+        <div class="callout warning">
+          <p class="callout-title">Como e quando o e-BDT acessa sua localização em segundo plano</p>
+          <p>
+            O aplicativo <strong>e-BDT</strong> coleta dados de localização em segundo plano <strong>exclusivamente enquanto um Boletim Diário de Transporte (BDT) estiver ativo</strong>, mesmo quando o aplicativo estiver minimizado, fechado em segundo plano ou com a tela do dispositivo bloqueada.
+          </p>
+          <ul>
+            <li><strong>Por que isso é necessário:</strong> Permitir o registro contínuo e preciso da rota oficial, o cálculo automático da quilometragem percorrida, a detecção automática de chegada nos destinos (<em>geofencing</em>), a integração com aplicativos de navegação externos (Google Maps/Waze) e o envio de localização em acionamentos de emergência (botão de pânico) para a Central de Frota da Instituição.</li>
+            <li><strong>Transparência permanente:</strong> Durante todo o período em que o rastreamento estiver ativo, uma <strong>notificação persistente de serviço em primeiro plano</strong> (<em>Foreground Service</em>) permanece visível na barra de notificações do aparelho.</li>
+            <li><strong>Controle e encerramento imediato:</strong> A coleta de localização em segundo plano <strong>cessa imediatamente</strong> assim que o motorista finaliza o BDT ou encerra sua sessão no aplicativo.</li>
+            <li><strong>Sem fins comerciais:</strong> Os dados de localização nunca são utilizados para publicidade, marketing ou venda a terceiros.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="finalidades">
+        <h2><span class="sec-num">4</span> Como Utilizamos os Dados e Bases Legais (LGPD)</h2>
+        <p>Os dados coletados são tratados estritamente para as seguintes finalidades legítimas:</p>
+        <ul>
+          <li><strong>Execução operacional e controle de frota:</strong> Autenticar usuários, abrir e encerrar BDTs, despachar e acompanhar ordens de serviço, registrar paradas, abastecimentos, checklists e trocas de turno.</li>
+          <li><strong>Auditoria, integridade e segurança:</strong> Garantir rastreabilidade temporal e espacial dos deslocamentos oficiais, prevenir inconsistências, registrar avarias veiculares e dar suporte a alertas de segurança.</li>
+          <li><strong>Comunicação institucional:</strong> Entregar notificações em tempo real sobre novas missões, alterações de rota e comunicados administrativos.</li>
+          <li><strong>Estabilidade técnica e suporte:</strong> Diagnosticar travamentos ou erros técnicos do aplicativo e manter a compatibilidade com os sistemas operacionais suportados.</li>
+        </ul>
+        <p>
+          O tratamento fundamenta-se nas hipóteses legais da LGPD (art. 7º), conforme aplicável à Instituição Controladora: execução de políticas públicas e prestação de serviço público (inciso III), cumprimento de obrigação legal ou regulatória (inciso II), execução de contrato ou vínculo funcional (inciso V), exercício regular de direitos (inciso VI) e legítimo interesse institucional (inciso IX).
+        </p>
+      </section>
+
+      <section id="compartilhamento">
+        <h2><span class="sec-num">5</span> Compartilhamento de Dados e Serviços de Terceiros</h2>
+        <p>
+          <strong>O e-BDT não vende, aluga nem comercializa dados pessoais sob nenhuma hipótese.</strong> O compartilhamento ocorre apenas nos cenários abaixo:
+        </p>
+        <ul>
+          <li><strong>Instituição / Empresa Empregadora (Controladora):</strong> Todos os registros operacionais da jornada (BDTs, localização em missão, checklists, fotos de vistoria e despesas) são transmitidos diretamente aos servidores sob responsabilidade da Instituição à qual o usuário está vinculado, respeitando controles de acesso por perfil e lotação (RBAC/RLS).</li>
+          <li><strong>Rastreamento temporário de solicitação:</strong> Quando habilitado pela Instituição para uma ordem de serviço específica, um link temporário assinado permite que o solicitante acompanhe apenas o deslocamento da viatura designada enquanto a missão estiver em andamento; ao término da missão, o acesso é encerrado automaticamente.</li>
+          <li><strong>Provedores técnicos essenciais integrados ao aplicativo:</strong>
+            <ul>
+              <li><strong>Google Maps Platform (Google LLC):</strong> Exibição de mapas, geocodificação de endereços e cálculo/otimização de rotas.</li>
+              <li><strong>Firebase (Google LLC):</strong> Envio de notificações push via <em>Firebase Cloud Messaging (FCM)</em>, registro técnico de falhas via <em>Firebase Crashlytics</em> e suporte a configurações de tenant/modo demonstração via <em>Cloud Firestore / Firebase Auth</em>.</li>
+              <li><strong>Google ML Kit (Processamento Local):</strong> Reconhecimento óptico de caracteres (OCR) para leitura de odômetro, executado localmente no dispositivo.</li>
+            </ul>
+          </li>
+          <li><strong>Obrigações legais e requisições oficiais:</strong> Quando exigido por lei, determinação judicial, órgãos de controle ou auditoria institucional competente.</li>
+        </ul>
+      </section>
+
+      <section id="seguranca">
+        <h2><span class="sec-num">6</span> Armazenamento e Medidas de Segurança</h2>
+        <p>
+          O ecossistema e-BDT adota boas práticas de segurança da informação em camadas (<em>Defense in Depth</em>):
+        </p>
+        <ul>
+          <li><strong>Criptografia em trânsito:</strong> Toda comunicação entre o aplicativo móvel e os servidores utiliza protocolos seguros (HTTPS/TLS).</li>
+          <li><strong>Armazenamento local seguro:</strong> Tokens de sessão e credenciais salvas para acesso biométrico são armazenados de forma criptografada no cofre seguro do dispositivo (<code>FlutterSecureStorage</code>). Dados temporários de operação offline (fila de sincronização e rascunhos de BDT) ficam isolados no armazenamento privado do aplicativo.</li>
+          <li><strong>Proteção no servidor institucional:</strong> Senhas são protegidas por algoritmos modernos de hash (<code>Argon2id</code>), com controle de acesso baseado em papéis e lotação (RBAC/RLS) e trilha de auditoria imutável para operações administrativas.</li>
+        </ul>
+        <p>
+          Embora adotemos padrões técnicos rigorosos de proteção, nenhum ambiente conectado é absolutamente imune a incidentes. Caso identifique qualquer suspeita de uso indevido de conta, comunique imediatamente a equipe de TI da sua Instituição.
+        </p>
+      </section>
+
+      <section id="retencao">
+        <h2><span class="sec-num">7</span> Retenção e Exclusão de Dados</h2>
+        <p>
+          Os dados operacionais consolidados (como BDTs finalizados, rotas de serviço oficial, checklists, comprovantes financeiros e logs de auditoria) são retidos pela Instituição Controladora pelo prazo necessário ao cumprimento de obrigações legais, fiscais, trabalhistas, contábeis e de prestação de contas de frota pública ou corporativa.
+        </p>
+        <p>
+          Você pode solicitar a exclusão da sua conta ou a exclusão parcial de dados pessoais elegíveis a qualquer momento, mesmo sem ter o aplicativo instalado no dispositivo.
+        </p>
+
+        <div class="cta-box">
+          <div>
+            <strong>Precisa solicitar a exclusão da sua conta ou dos seus dados?</strong>
+            <p>Acesse nossa página dedicada com instruções passo a passo, formulário de solicitação e detalhamento dos prazos de retenção.</p>
+          </div>
+          <a class="cta-btn" href="./exclusao-de-dados.html">Solicitar Exclusão de Dados</a>
+        </div>
+      </section>
+
+      <section id="direitos">
+        <h2><span class="sec-num">8</span> Seus Direitos como Titular de Dados (LGPD)</h2>
+        <p>Nos termos do art. 18 da Lei nº 13.709/2018 (LGPD), você pode requerer, observadas as obrigações legais de guarda aplicáveis à Instituição Controladora:</p>
+        <ul>
+          <li>Confirmação da existência de tratamento e acesso aos seus dados pessoais;</li>
+          <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD;</li>
+          <li>Informação sobre as entidades públicas e privadas com as quais houve compartilhamento de dados;</li>
+          <li>Revogação de permissões concedidas no dispositivo (localização, câmera, notificações e biometria) diretamente nas configurações do Android ou iOS — ciente de que a revogação de permissões essenciais pode restringir funcionalidades operacionais do aplicativo.</li>
+        </ul>
+      </section>
+
+      <section id="menores">
+        <h2><span class="sec-num">9</span> Privacidade de Crianças e Adolescentes</h2>
+        <p>
+          O aplicativo <strong>e-BDT</strong> destina-se exclusivamente ao uso profissional por motoristas habilitados, operadores e gestores maiores de 18 anos vinculados a uma Instituição ou empresa licenciada. Não coletamos intencionalmente dados pessoais de crianças ou adolescentes menores de 18 anos. Caso tome conhecimento de qualquer cadastro indevido envolvendo menor de idade, entre em contato imediatamente pelo canal abaixo para pronta remoção.
+        </p>
+      </section>
+
+      <section id="contato">
+        <h2><span class="sec-num">10</span> Alterações nesta Política e Canais de Contato</h2>
+        <p>
+          Esta Política de Privacidade poderá ser atualizada periodicamente para refletir evoluções tecnológicas, melhorias de segurança ou adequações legais. A data da última revisão estará sempre indicada no topo desta página.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <strong>Desenvolvedor / Suporte Técnico do Aplicativo</strong>
+            <p>
+              <strong>Glauco Mendonça de Vargas — ByteFlow Studios</strong><br />
+              Aplicativo: e-BDT (<code>net.glaucomv.ebdt</code>)<br />
+              E-mail: <a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a>
+            </p>
+          </div>
+          <div class="contact-item">
+            <strong>Controladora dos Dados Operacionais (LGPD)</strong>
+            <p>
+              Para solicitações referentes a registros funcionais, jornadas de BDT, acessos ou prazos de guarda institucional, contate também o <strong>Encarregado de Dados (DPO)</strong>, o Setor de Transportes ou a Diretoria de TI da sua Instituição empregadora.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <strong>e-BDT (Boletim Diário de Transporte)</strong> — Registro INPI nº BR512026001978-8<br />
+      <a href="./politica-de-privacidade.html">Política de Privacidade</a> &nbsp;•&nbsp;
+      <a href="./exclusao-de-dados.html">Exclusão de Conta e Dados</a> &nbsp;•&nbsp;
+      <a href="mailto:byteflowstudios@gmail.com">byteflowstudios@gmail.com</a>
+    </p>
+  </footer>
+</body>
+</html>
